@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amigo Invisible - Fin de Año</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 1rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 2rem; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.45); }
+    h1 { font-size: 1.5rem; margin: 0 0 0.5rem; color: #38bdf8; }
+    p { color: #94a3b8; font-size: 1rem; line-height: 1.45; }
+    .btn { background: #38bdf8; color: #0f172a; border: none; padding: 0.85rem 1.5rem; font-size: 1rem; font-weight: 700; border-radius: 10px; cursor: pointer; margin-top: 1.25rem; width: 100%; }
+    .btn:hover { background: #0284c7; color: #ffffff; }
+    .result { display: none; margin-top: 1.25rem; padding: 1.25rem; background: #0f172a; border-radius: 10px; border: 1px dashed #38bdf8; }
+    .name { font-size: 1.65rem; font-weight: 800; color: #facc15; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Amigo Invisible</h1>
+    <p id="greeting">Hola, pulsa el botón para descubrir a quién te toca regalar.</p>
+    <button class="btn" id="revealBtn" onclick="descubrir()">Ver mi amigo invisible</button>
+    <div class="result" id="resultBox">
+      <span>Te ha tocado regalar a:</span>
+      <div class="name" id="targetName">---</div>
+    </div>
+  </div>
+  <script>
+    let resultado = null;
+    try {
+      const hash = window.location.hash.replace(/^#d=/, '');
+      if (hash) {
+        const base64 = hash.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonStr = decodeURIComponent(atob(base64));
+        resultado = JSON.parse(jsonStr);
+        document.getElementById('greeting').textContent = 'Hola ' + resultado.para + ' (' + resultado.categoria + '), pulsa para ver tu asignación:';
+      } else {
+        document.getElementById('greeting').textContent = 'Enlace no válido.';
+        document.getElementById('revealBtn').style.display = 'none';
+      }
+    } catch (e) {
+      document.getElementById('greeting').textContent = 'No se ha podido leer el enlace.';
+      document.getElementById('revealBtn').style.display = 'none';
+    }
+    function descubrir() {
+      if (!resultado) return;
+      document.getElementById('targetName').textContent = resultado.teToco;
+      document.getElementById('resultBox').style.display = 'block';
+      document.getElementById('revealBtn').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
